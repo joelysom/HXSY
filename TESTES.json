@@ -1,0 +1,54 @@
+{
+  "versao": "2026.12.06",
+  "data_local": "2026-12-06",
+  "pacote_sha256": "fe393c0d81acb6a4f7fb6ea3b2db840b05e14e358a9fa222403de6f83d596527",
+  "arquivos_no_zip": 2400,
+  "bytes": 379594823,
+  "origem": "VM /root/hxsy ? v15 com conteudo incorporado",
+  "sistema_testado": "Debian 11 x86_64, PostgreSQL 13",
+  "verificado": {
+    "2383_arquivos_da_origem_sha256": true,
+    "2399_payloads_do_manifesto_e_crc_zip": true,
+    "nomes_T_Item_e_t_item_T_Spell_e_t_spell_preservados": true,
+    "sintaxe_bash_python": true,
+    "extracao_real_na_vm": true,
+    "schemas_e_catalogos_importados_em_bancos_novos": true,
+    "conta_nova_criada_e_login_nativo_md5": true,
+    "lista_de_personagens_worldserver": true,
+    "seis_servicos_com_portas_e_processos_ativos": true,
+    "servico_systemd_gerado_validado_iniciado_e_parado": true,
+    "encerramento_normal": true,
+    "comparacao_binaria_das_tabelas_originais_verificadas_sem_mudancas": true,
+    "senhas_da_origem_ausentes_no_pacote": true
+  },
+  "detalhes_do_teste": {
+    "fresh_installation": true,
+    "source_database_digests_unchanged": true,
+    "six_services_ready": true,
+    "stable_15_seconds": true,
+    "graceful_systemd_stop": true,
+    "fresh_account_native_login": true,
+    "world_character_list": true,
+    "deps_preinstalled": true,
+    "systemd_execution_tested": true,
+    "systemd_generator_corrected_and_regenerated": true,
+    "gameplay_tested": false
+  },
+  "correcoes_encontradas_pelos_testes": [
+    "Incluir node_stream: roteamento de mapas necessario ao MissionServer em banco novo.",
+    "Gerar WorkingDirectory sem aspas no formato aceito pelo systemd do Debian 11."
+  ],
+  "nao_testado": [
+    "Instalacao de pacotes apt em sistema operacional vazio: dependencias existentes foram reutilizadas com --skip-deps.",
+    "Reboot e ramo de alteracao do GRUB: kernel da VM ja possuia vsyscall=emulate.",
+    "Outras distribuicoes e versoes PostgreSQL.",
+    "Login pela interface grafica, criacao de personagem, entrada no mundo e gameplay desta release.",
+    "Funcionalidades ainda incompletas na origem, como Catch Spirit/UI e Nebula Tears."
+  ],
+  "observacoes": [
+    "Os cat?logos continuam carregando depois que as portas abrem; aguarde ate 2 minutos na primeira partida antes do login.",
+    "O teste systemd regenerou a unidade apos corrigir WorkingDirectory; a mesma correcao integra o ZIP final.",
+    "O pacote preserva os ELFs e dados de conteudo do v15; nao inclui o laboratorio de protocolo IMPACT v18 nem o cliente."
+  ],
+  "publicacao": "repositorio privado joelysom/HXSY"
+}
